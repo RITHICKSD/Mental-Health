@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SereneMind - Mental Health & Mindfulness App Studio</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Welcome to SereneMind App Studio. Discover personalized meditation, mood tracking, breathing companions, soundscapes, and digital wellness programs to calm your inner world.">
+  <meta name="keywords" content="mental health, mindfulness, meditation, breathing exercises, soundscapes, mood tracking, wellness studio">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet Map Assets -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="app-header">
+    <div class="header-container">
+      
+      <!-- Left: Logo -->
+      <a href="home1.html" class="logo-wrapper" id="app-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 6C9.79086 6 8 7.79086 8 10C8 13.5 12 18 12 18C12 18 16 13.5 16 10C16 7.79086 14.2091 6 12 6Z" fill="currentColor" opacity="0.3"/>
+            <path d="M12 12C13.1046 12 14 11.1046 14 10C14 8.89543 13.1046 8 12 8C10.8954 8 10 8.89543 10 10C10 11.1046 10.8954 12 12 12Z" fill="currentColor"/>
+            <path d="M7 16.5C7.8 15.5 9.8 14.5 12 14.5C14.2 14.5 16.2 15.5 17 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">SereneMind</span>
+      </a>
+
+      <!-- Center: Header Options -->
+      <nav class="nav-menu">
+        <ul class="nav-list">
+          
+          <!-- Home with Dropdown -->
+          <li class="nav-item has-dropdown" id="nav-home-dropdown">
+            <a href="home1.html" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" id="home-menu-link">
+              Home 
+              <span class="chevron-icon">
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+            <ul class="dropdown-menu">
+              <li>
+                <a href="home1.html" class="dropdown-item" id="link-home1">Home 1</a>
+              </li>
+              <li>
+                <a href="home2.html" class="dropdown-item" id="link-home2">Home 2</a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a href="about.html" class="nav-link" id="link-about">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="services.html" class="nav-link" id="link-services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a href="blog.html" class="nav-link" id="link-blog">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link active" id="link-contact">Contact</a>
+          </li>
+        </ul>
+        
+        <!-- Mobile Toggles Wrapper (hidden on desktop, visible inside hamburger drawer on mobile) -->
+        <div class="mobile-nav-toggles">
+          <!-- Dark/Light Mode Theme Toggle -->
+          <button class="toggle-btn theme-toggle-btn" aria-label="Toggle dark/light theme" title="Toggle Theme">
+            <span class="icon-sun">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </span>
+            <span class="icon-moon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </button>
+
+          <!-- LTR/RTL Text Direction Toggle -->
+          <button class="toggle-btn text-toggle direction-toggle-btn" aria-label="Toggle LTR/RTL text direction" title="Toggle Direction">
+            <span class="direction-text-label">LTR</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Right: Toggles -->
+      <div class="header-toggles">
+        
+        <!-- Header CTA Buttons (desktop only) -->
+        <div class="header-cta-group desktop-only-toggle">
+          <a href="login.html" class="header-login-btn" id="btn-header-login">Login</a>
+          <a href="services.html" class="btn btn-primary btn-small btn-ripple" id="btn-header-try">Try for Free</a>
+        </div>
+        
+        <!-- Desktop Dark/Light Mode Theme Toggle -->
+        <button class="toggle-btn theme-toggle-btn desktop-only-toggle" aria-label="Toggle dark/light theme" title="Toggle Theme">
+          <span class="icon-sun">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="icon-moon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Desktop LTR/RTL Text Direction Toggle -->
+        <button class="toggle-btn text-toggle direction-toggle-btn desktop-only-toggle" aria-label="Toggle LTR/RTL text direction" title="Toggle Direction">
+          <span class="direction-text-label">LTR</span>
+        </button>
+        
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-toggle" class="mobile-toggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main class="main-wrapper">
+
+    <!-- ==================== CONTACT VIEW ==================== -->
+    <div id="view-contact" class="view-container active">
+      
+      <!-- Section 1: Contact Hero -->
+      <section class="section contact-hero">
+        <div class="section-container">
+          <div class="text-center max-w-600 margin-auto">
+            <div class="badge"><span class="badge-text">Get In Touch</span></div>
+            <h1 class="heading-large">We are here to <br><span class="accent-text italic-text">listen to your path.</span></h1>
+            <p class="body-text">Reach out to our developers for technical issues, or request an initial consultation call with our in-house psychology panel.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Get in Touch (Interactive Form + FAQ Accordion) -->
+      <section class="section contact-form-faq bg-soft">
+        <div class="section-container">
+          <div class="grid-2col align-start">
+            <!-- Left: Contact Form -->
+            <div class="contact-form-box glass-panel">
+              <h3>Send a message to our studio</h3>
+              <p class="form-subtitle">Typically responds within 24 business hours.</p>
+              
+              <form class="contact-form" id="main-contact-form" onsubmit="event.preventDefault(); alert('Message successfully sent! Our team will contact you shortly.'); this.reset();">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="contact-name">First Name</label>
+                    <input type="text" id="contact-name" required placeholder="Dr. Linnea">
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-last">Last Name</label>
+                    <input type="text" id="contact-last" placeholder="Myers">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-email">Email Address</label>
+                  <input type="email" id="contact-email" required placeholder="linnea@serenemind.com">
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-topic">Reason for Contact</label>
+                  <select id="contact-topic" required>
+                    <option value="" disabled selected>Select an option</option>
+                    <option value="billing">App billing & portal subscription</option>
+                    <option value="tech">Technical bug/troubleshooting</option>
+                    <option value="consult">Schedule therapist consultation</option>
+                    <option value="media">Developer interview & business partnerships</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-msg">Your Message</label>
+                  <textarea id="contact-msg" rows="5" required placeholder="Tell us how we can help your quiet routine..."></textarea>
+                </div>
+
+                <div class="form-checkbox-group">
+                  <label class="check-container">
+                    <input type="checkbox" id="contact-newsletter-opt">
+                    <span class="checkmark"></span>
+                  </label>
+                  <span class="checkbox-label">Also email me weekly meditation guides</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 btn-ripple">Transmit Secure Message</button>
+              </form>
+            </div>
+
+            <!-- Right: Studio Info & FAQ Accordion -->
+            <div class="contact-sidebar">
+              <div class="glass-panel contact-info-card">
+                <h4>Studio Office</h4>
+                <p>SereneMind App Studio ApS</p>
+                <p>Nørrebrogade 42, 2nd Floor</p>
+                <p>2200 København N, Denmark</p>
+                
+                <hr class="card-divider">
+                
+                <h4>Direct Contact</h4>
+                <p>General queries: <strong>info@serenemind.studio</strong></p>
+                <p>Billing queries: <strong>billing@serenemind.studio</strong></p>
+                <p>Telephone: <strong>+45 82 93 42 12</strong></p>
+              </div>
+
+              <!-- Compact FAQ -->
+              <div class="compact-faq-panel">
+                <h4 class="sidebar-title">Contact FAQs</h4>
+                
+                <div class="faq-item glass-panel">
+                  <button class="faq-toggle">
+                    <span>Do you offer physical sessions?</span>
+                    <span class="faq-icon">+</span>
+                  </button>
+                  <div class="faq-content">
+                    <p>Yes. Our Copenhagen studio hosts physical spatial sound baths and somatic group breathing classes twice a week. Pre-booking via email is mandatory.</p>
+                  </div>
+                </div>
+
+                <div class="faq-item glass-panel">
+                  <button class="faq-toggle">
+                    <span>What is your cancellation policy?</span>
+                    <span class="faq-icon">+</span>
+                  </button>
+                  <div class="faq-content">
+                    <p>You can cancel clinical telemetry consultations up to 24 hours in advance for a full refund. App subscriptions can be terminated immediately with one click in your settings.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Professional Consultation Slots -->
+      <section class="section contact-slots-sec bg-soft">
+        <div class="section-container">
+          <div class="text-center max-w-600 margin-auto">
+            <div class="badge"><span class="badge-text">Therapist Availability</span></div>
+            <h2 class="heading-medium">Book a Certified <br><span class="accent-text italic-text">Consultation Slot</span></h2>
+            <p class="body-text">Select a professional slot below. Our clinical panel offers telemetry calls for stress, focus, and anxiety profiling.</p>
+          </div>
+          
+          <div class="grid-3col" style="margin-top: 3.5rem;">
+            <div class="glass-panel text-center" style="padding: 2.5rem 2rem;">
+              <div class="badge"><span class="badge-text">Morning Slot</span></div>
+              <h4 style="margin: 1rem 0 0.5rem 0; font-size: 1.25rem;">09:00 - 10:00 CET</h4>
+              <p class="body-text" style="font-size: 0.9rem; margin-bottom: 1.5rem;">Focus: Cognitive behavioral biofeedback and morning routine styling.</p>
+              <button class="btn btn-secondary btn-small w-100" onclick="alert('Morning session requested! Check your inbox.');">Reserve Slot</button>
+            </div>
+            
+            <div class="glass-panel text-center" style="padding: 2.5rem 2rem; border-color: var(--accent-primary);">
+              <div class="badge"><span class="badge-text">Midday Slot</span></div>
+              <h4 style="margin: 1rem 0 0.5rem 0; font-size: 1.25rem;">13:00 - 14:00 CET</h4>
+              <p class="body-text" style="font-size: 0.9rem; margin-bottom: 1.5rem;">Focus: Sensory fatigue review, focus breaks, and audio mixer setups.</p>
+              <button class="btn btn-primary btn-small w-100" onclick="alert('Midday session requested! Check your inbox.');">Reserve Slot</button>
+            </div>
+
+            <div class="glass-panel text-center" style="padding: 2.5rem 2rem;">
+              <div class="badge"><span class="badge-text">Evening Slot</span></div>
+              <h4 style="margin: 1rem 0 0.5rem 0; font-size: 1.25rem;">17:00 - 18:00 CET</h4>
+              <p class="body-text" style="font-size: 0.9rem; margin-bottom: 1.5rem;">Focus: Restorative sleep routines, box breathing checks, and log review.</p>
+              <button class="btn btn-secondary btn-small w-100" onclick="alert('Evening session requested! Check your inbox.');">Reserve Slot</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Visit Our Physical Mindfulness Lab (Real Leaflet Map) -->
+      <section class="section contact-map-sec bg-soft">
+        <div class="section-container">
+          <div class="map-card-wrapper glass-panel">
+            <div class="grid-2col align-center">
+              
+              <!-- Left side: Real Map using Leaflet -->
+              <div class="map-visual-container">
+                <div id="contact-map" style="height: 380px; width: 100%; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color); z-index: 5; box-shadow: var(--card-shadow);"></div>
+              </div>
+              
+              <!-- Right side: Content Info -->
+              <div class="map-content-info">
+                <div class="badge"><span class="badge-text">Interactive Studio Map</span></div>
+                <h3 class="heading-medium">Visit our physical <br><span class="accent-text italic-text">mindfulness lab.</span></h3>
+                <p class="body-text">We are nestled in Nørrebro, Copenhagen. Our quiet room features solid acoustic baffling, soft warm projection lights, and custom sound wave diffusion panels. Step in to try our local offline apps.</p>
+                
+                <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                  <p class="body-text" style="font-size: 0.9rem;">📍 <strong>Address:</strong> Nørrebrogade 42, 2nd Floor, 2200 København N, Denmark</p>
+                  <p class="body-text" style="font-size: 0.9rem;">🚇 <strong>Transit:</strong> 5-minute walk from Nørrebros Runddel Metro Station</p>
+                </div>
+                
+                <div class="map-actions-group" style="margin-top: 2rem;">
+                  <button class="btn btn-primary btn-small" onclick="if(window.resetStudioMap) window.resetStudioMap();">Center Studio Map</button>
+                  <button class="btn btn-text btn-small" onclick="alert('Studio opening hours: Mon-Fri, 10:00 - 18:00 CET');">View Lab Hours</button>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GLOBAL FOOTER -->
+      <footer class="app-footer">
+        <div class="footer-container">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <a href="home1.html" class="logo-wrapper">
+                <div class="logo-icon">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 6C9.79086 6 8 7.79086 8 10C8 13.5 12 18 12 18C12 18 16 13.5 16 10C16 7.79086 14.2091 6 12 6Z" fill="currentColor" opacity="0.3"/>
+                    <path d="M12 12C13.1046 12 14 11.1046 14 10C14 8.89543 13.1046 8 12 8C10.8954 8 10 8.89543 10 10C10 11.1046 10.8954 12 12 12Z" fill="currentColor"/>
+                    <path d="M7 16.5C7.8 15.5 9.8 14.5 12 14.5C14.2 14.5 16.2 15.5 17 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="logo-text">SereneMind</span>
+              </a>
+              <p class="footer-desc">Crafting beautiful digital sanctuaries, interactive tools, and certified psychotherapeutic guides to nurture inner peace.</p>
+              <div class="footer-socials">
+                <a href="#" class="social-link" aria-label="Twitter">TW</a>
+                <a href="#" class="social-link" aria-label="Instagram">IG</a>
+                <a href="#" class="social-link" aria-label="LinkedIn">LN</a>
+              </div>
+            </div>
+            
+            <div class="footer-links-col">
+              <h4>Wellness Portals</h4>
+              <ul>
+                <li><a href="home1.html#breathe-space">Breathing Space</a></li>
+                <li><a href="home1.html#view-home1">Daily Mood Check-In</a></li>
+                <li><a href="home2.html#audio-mixer-panel">Soundscapes Mixer</a></li>
+                <li><a href="home2.html#meditation-timer-sec">Introspective Clock</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-links-col">
+              <h4>Mental Studio</h4>
+              <ul>
+                <li><a href="about.html">Our Team</a></li>
+                <li><a href="services.html">Guided Programs</a></li>
+                <li><a href="contact.html">Request Consultation</a></li>
+                <li><a href="services.html">Pricing Options</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-links-col">
+              <h4>Newsletter</h4>
+              <p class="footer-input-desc">Sign up for weekly mental health insights and app updates.</p>
+              <form class="footer-form" onsubmit="event.preventDefault(); alert('Subscribed to SereneMind newsletter!'); this.reset();">
+                <input type="email" placeholder="Your email address" required aria-label="Email for newsletter">
+                <button type="submit" class="btn btn-primary btn-small">Join</button>
+              </form>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>&copy; 2026 SereneMind App Studio. All rights reserved. Designed for optimal mindfulness.</p>
+            <div class="footer-bottom-links">
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+  </main>
+
+  <!-- Main Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>

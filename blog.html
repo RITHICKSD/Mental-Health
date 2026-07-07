@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SereneMind - Blog</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Read the latest mental wellness insights, mindfulness tips, and healthy habits from SereneMind.">
+  <meta name="keywords" content="mental health blog, mindfulness tips, meditation, wellness articles, mental wellness">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-container">
+      <a href="home1.html" class="logo-wrapper" id="app-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 6C9.79086 6 8 7.79086 8 10C8 13.5 12 18 12 18C12 18 16 13.5 16 10C16 7.79086 14.2091 6 12 6Z" fill="currentColor" opacity="0.3"/>
+            <path d="M12 12C13.1046 12 14 11.1046 14 10C14 8.89543 13.1046 8 12 8C10.8954 8 10 8.89543 10 10C10 11.1046 10.8954 12 12 12Z" fill="currentColor"/>
+            <path d="M7 16.5C7.8 15.5 9.8 14.5 12 14.5C14.2 14.5 16.2 15.5 17 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">SereneMind</span>
+      </a>
+
+      <nav class="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item has-dropdown" id="nav-home-dropdown">
+            <a href="home1.html" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" id="home-menu-link">
+              Home
+              <span class="chevron-icon">
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+            <ul class="dropdown-menu">
+              <li>
+                <a href="home1.html" class="dropdown-item" id="link-home1">Home 1</a>
+              </li>
+              <li>
+                <a href="home2.html" class="dropdown-item" id="link-home2">Home 2</a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a href="about.html" class="nav-link" id="link-about">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="services.html" class="nav-link" id="link-services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a href="blog.html" class="nav-link active" id="link-blog">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link" id="link-contact">Contact</a>
+          </li>
+        </ul>
+
+        <div class="mobile-nav-toggles">
+          <button class="toggle-btn theme-toggle-btn" aria-label="Toggle dark/light theme" title="Toggle Theme">
+            <span class="icon-sun">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </span>
+            <span class="icon-moon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </button>
+
+          <button class="toggle-btn text-toggle direction-toggle-btn" aria-label="Toggle LTR/RTL text direction" title="Toggle Direction">
+            <span class="direction-text-label">LTR</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="header-toggles">
+        <div class="header-cta-group desktop-only-toggle">
+          <a href="login.html" class="header-login-btn" id="btn-header-login">Login</a>
+          <a href="services.html" class="btn btn-primary btn-small btn-ripple" id="btn-header-try">Try for Free</a>
+        </div>
+
+        <button class="toggle-btn theme-toggle-btn desktop-only-toggle" aria-label="Toggle dark/light theme" title="Toggle Theme">
+          <span class="icon-sun">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="icon-moon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <button class="toggle-btn text-toggle direction-toggle-btn desktop-only-toggle" aria-label="Toggle LTR/RTL text direction" title="Toggle Direction">
+          <span class="direction-text-label">LTR</span>
+        </button>
+
+        <button id="mobile-menu-toggle" class="mobile-toggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <section class="section blog-hero" style="padding: 7rem 0 4rem;">
+      <div class="section-container">
+        <div class="max-w-600">
+          <div class="badge"><span class="badge-dot accent"></span><span class="badge-text">SereneMind Blog</span></div>
+          <h1 class="heading-large">Fresh insights for your mindfulness journey.</h1>
+          <p class="body-text">Explore short, actionable mental wellness pieces that help calm your mind, deepen your practice, and build healthy daily habits.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-soft" style="padding: 4rem 0;">
+      <div class="section-container">
+        <div class="text-center max-w-600 margin-auto" style="margin-bottom: 3rem;">
+          <h2 class="heading-medium">Featured Stories</h2>
+          <p class="body-text">Three quick reads to support concentration, breath awareness, and emotional balance.</p>
+        </div>
+
+        <div class="grid-3col" style="gap: 1.5rem;">
+          <article class="glass-panel card-hover">
+            <span class="badge">Mindful Focus</span>
+            <h3 style="margin: 1.25rem 0 1rem;">How 5 minutes of focused breathing can reset your day</h3>
+            <p class="body-text" style="margin-bottom: 1.5rem;">A simple grounding routine that helps reduce mental clutter and restore calm before a busy afternoon.</p>
+            <a href="#" class="btn btn-secondary btn-small">Read More</a>
+          </article>
+
+          <article class="glass-panel card-hover">
+            <span class="badge">Wellness Routine</span>
+            <h3 style="margin: 1.25rem 0 1rem;">A gentle morning checklist for better emotional balance</h3>
+            <p class="body-text" style="margin-bottom: 1.5rem;">Discover small rituals you can adopt today to improve sleep, focus, and self-compassion.</p>
+            <a href="#" class="btn btn-secondary btn-small">Read More</a>
+          </article>
+
+          <article class="glass-panel card-hover">
+            <span class="badge">Sound Healing</span>
+            <h3 style="margin: 1.25rem 0 1rem;">Why low-volume ambient audio supports deeper rest</h3>
+            <p class="body-text" style="margin-bottom: 1.5rem;">Learn how soundscapes can support your nervous system during meditation or quiet work time.</p>
+            <a href="#" class="btn btn-secondary btn-small">Read More</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding: 4rem 0 6rem;">
+      <div class="section-container">
+        <div class="glass-panel" style="max-width: 960px; margin: 0 auto; padding: 3rem; text-align: center;">
+          <div class="badge"><span class="badge-text">Stay Updated</span></div>
+          <h2 class="heading-medium" style="margin-top: 1rem;">Join our newsletter for weekly mental clarity notes.</h2>
+          <p class="body-text" style="margin: 1rem auto 2rem; max-width: 620px;">Receive short expert tips, practice reminders, and mindful exercises directly to your inbox.</p>
+          <form class="contact-form" style="gap: 1rem; max-width: 720px; margin: 0 auto;">
+            <div class="form-row" style="grid-template-columns: 2fr 1fr; gap: 1rem;">
+              <input type="email" placeholder="Enter your email" required style="width: 100%; padding: 1rem 1.25rem; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary);" />
+              <button type="submit" class="btn btn-primary btn-ripple" style="width: 100%;">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

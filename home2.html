@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SereneMind - Mental Health & Mindfulness App Studio</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Welcome to SereneMind App Studio. Discover personalized meditation, mood tracking, breathing companions, soundscapes, and digital wellness programs to calm your inner world.">
+  <meta name="keywords" content="mental health, mindfulness, meditation, breathing exercises, soundscapes, mood tracking, wellness studio">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet Map Assets -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="app-header">
+    <div class="header-container">
+      
+      <!-- Left: Logo -->
+      <a href="home1.html" class="logo-wrapper" id="app-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 6C9.79086 6 8 7.79086 8 10C8 13.5 12 18 12 18C12 18 16 13.5 16 10C16 7.79086 14.2091 6 12 6Z" fill="currentColor" opacity="0.3"/>
+            <path d="M12 12C13.1046 12 14 11.1046 14 10C14 8.89543 13.1046 8 12 8C10.8954 8 10 8.89543 10 10C10 11.1046 10.8954 12 12 12Z" fill="currentColor"/>
+            <path d="M7 16.5C7.8 15.5 9.8 14.5 12 14.5C14.2 14.5 16.2 15.5 17 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">SereneMind</span>
+      </a>
+
+      <!-- Center: Header Options -->
+      <nav class="nav-menu">
+        <ul class="nav-list">
+          
+          <!-- Home with Dropdown -->
+          <li class="nav-item has-dropdown" id="nav-home-dropdown">
+            <a href="home1.html" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" id="home-menu-link">
+              Home 
+              <span class="chevron-icon">
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+            <ul class="dropdown-menu">
+              <li>
+                <a href="home1.html" class="dropdown-item" id="link-home1">Home 1</a>
+              </li>
+              <li>
+                <a href="home2.html" class="dropdown-item active" id="link-home2">Home 2</a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a href="about.html" class="nav-link" id="link-about">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="services.html" class="nav-link" id="link-services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a href="blog.html" class="nav-link" id="link-blog">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link" id="link-contact">Contact</a>
+          </li>
+        </ul>
+        
+        <!-- Mobile Toggles Wrapper (hidden on desktop, visible inside hamburger drawer on mobile) -->
+        <div class="mobile-nav-toggles">
+          <!-- Dark/Light Mode Theme Toggle -->
+          <button class="toggle-btn theme-toggle-btn" aria-label="Toggle dark/light theme" title="Toggle Theme">
+            <span class="icon-sun">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </span>
+            <span class="icon-moon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </button>
+
+          <!-- LTR/RTL Text Direction Toggle -->
+          <button class="toggle-btn text-toggle direction-toggle-btn" aria-label="Toggle LTR/RTL text direction" title="Toggle Direction">
+            <span class="direction-text-label">LTR</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Right: Toggles -->
+      <div class="header-toggles">
+        
+        <!-- Header CTA Buttons (desktop only) -->
+        <div class="header-cta-group desktop-only-toggle">
+          <a href="login.html" class="header-login-btn" id="btn-header-login">Login</a>
+          <a href="services.html" class="btn btn-primary btn-small btn-ripple" id="btn-header-try">Try for Free</a>
+        </div>
+        
+        <!-- Desktop Dark/Light Mode Theme Toggle -->
+        <button class="toggle-btn theme-toggle-btn desktop-only-toggle" aria-label="Toggle dark/light theme" title="Toggle Theme">
+          <span class="icon-sun">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="icon-moon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Desktop LTR/RTL Text Direction Toggle -->
+        <button class="toggle-btn text-toggle direction-toggle-btn desktop-only-toggle" aria-label="Toggle LTR/RTL text direction" title="Toggle Direction">
+          <span class="direction-text-label">LTR</span>
+        </button>
+        
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-toggle" class="mobile-toggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main class="main-wrapper">
+
+    <!-- ==================== HOME 2: MINDFUL FLOW ==================== -->
+    <div id="view-home2" class="view-container active">
+      
+      <!-- Section 1: Hero Section (Home 2 - Audio Focus) -->
+      <section class="section hero-home2">
+        <div class="section-container">
+          <div class="grid-2col align-center">
+            <div class="hero-content">
+              <div class="badge">
+                <span class="badge-dot accent"></span>
+                <span class="badge-text">Interactive Audio Sanctuary</span>
+              </div>
+              <h1 class="heading-large">Step into your <br><span class="accent-text italic-text">serene auditory flow.</span></h1>
+              <p class="body-text">Unwind with Home 2's dedicated acoustic mixer, timer tools, and weekly meditation challenges. Customize a sensory background tailored specifically to block deep urban distractions.</p>
+              <div class="hero-cta-group">
+                <a href="#audio-mixer-panel" class="btn btn-primary btn-ripple">Launch Sound Mixer</a>
+                <a href="#challenge-panel" class="btn btn-secondary">7-Day Challenge</a>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="sound-wave-artwork">
+                <div class="sound-wave-bar bar-1"></div>
+                <div class="sound-wave-bar bar-2"></div>
+                <div class="sound-wave-bar bar-3"></div>
+                <div class="sound-wave-bar bar-4"></div>
+                <div class="sound-wave-bar bar-5"></div>
+                <img src="m14.jpg" alt="Mindful Audio Flow Mascot" class="visual-img">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Soundscapes Audio Mixer -->
+      <section class="section audio-mixer-sec" id="audio-mixer-panel" style="padding: 5rem 0;">
+        <div class="section-container">
+
+          <!-- Section Header -->
+          <div class="text-center max-w-600" style="margin-bottom: 3.5rem;">
+            <div class="badge"><span class="badge-text">Interactive Sound Board</span></div>
+            <h2 class="heading-medium">Create your bespoke <span class="accent-text italic-text">soundscape</span></h2>
+            <p class="body-text">Layer forest rain, crackling campfires, ocean swells, and singing bowls. Build your perfect ambient backdrop with independent volume channels.</p>
+          </div>
+
+          <!-- Studio Console Panel -->
+          <div class="studio-console">
+
+            <!-- Console Top Bar -->
+            <div class="console-topbar">
+              <div class="console-left">
+                <div class="waveform-bars" id="waveform-anim">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div>
+                  <span class="playing-indicator" id="mixer-playing-indicator">
+                    <span class="indicator-dot"></span>
+                    <span class="indicator-label">Mixer Idle — Press Play</span>
+                  </span>
+                </div>
+              </div>
+              <div class="console-right">
+                <button class="btn btn-primary" id="btn-toggle-master-mixer" style="gap: 0.5rem; display: inline-flex; align-items: center;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  Play Ambient Mix
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 Channel Cards Grid -->
+            <div class="console-channels-grid">
+
+              <!-- Channel 1: Summer Rain -->
+              <div class="console-channel" data-channel="rain">
+                <div class="ch-top">
+                  <div class="ch-icon-wrap">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25"/><path d="M8 16v6"/><path d="M12 18v4"/><path d="M16 16v6"/></svg>
+                  </div>
+                  <div class="ch-info">
+                    <h4>Summer Rain</h4>
+                    <p>Natural woodland downpour</p>
+                  </div>
+                  <button class="ch-mute-btn" data-mute="rain" title="Mute channel" aria-label="Mute Summer Rain">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </button>
+                </div>
+                <div class="ch-slider-wrap">
+                  <input type="range" class="volume-slider ch-range" id="slider-rain" min="0" max="100" value="70">
+                </div>
+                <div class="ch-bottom">
+                  <div class="ch-mini-bars" id="ch-bars-rain"><span></span><span></span><span></span><span></span><span></span></div>
+                  <span class="volume-val" id="val-rain">70%</span>
+                </div>
+              </div>
+
+              <!-- Channel 2: Campfire -->
+              <div class="console-channel" data-channel="fire">
+                <div class="ch-top">
+                  <div class="ch-icon-wrap">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                  </div>
+                  <div class="ch-info">
+                    <h4>Campfire Logs</h4>
+                    <p>Gentle crackles &amp; warmth</p>
+                  </div>
+                  <button class="ch-mute-btn" data-mute="fire" title="Mute channel" aria-label="Mute Campfire Logs">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </button>
+                </div>
+                <div class="ch-slider-wrap">
+                  <input type="range" class="volume-slider ch-range" id="slider-fire" min="0" max="100" value="30">
+                </div>
+                <div class="ch-bottom">
+                  <div class="ch-mini-bars" id="ch-bars-fire"><span></span><span></span><span></span><span></span><span></span></div>
+                  <span class="volume-val" id="val-fire">30%</span>
+                </div>
+              </div>
+
+              <!-- Channel 3: Singing Bowls -->
+              <div class="console-channel" data-channel="bell">
+                <div class="ch-top">
+                  <div class="ch-icon-wrap">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  </div>
+                  <div class="ch-info">
+                    <h4>Singing Bowls</h4>
+                    <p>Deep resonant meditation bells</p>
+                  </div>
+                  <button class="ch-mute-btn" data-mute="bell" title="Mute channel" aria-label="Mute Singing Bowls">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </button>
+                </div>
+                <div class="ch-slider-wrap">
+                  <input type="range" class="volume-slider ch-range" id="slider-bell" min="0" max="100" value="20">
+                </div>
+                <div class="ch-bottom">
+                  <div class="ch-mini-bars" id="ch-bars-bell"><span></span><span></span><span></span><span></span><span></span></div>
+                  <span class="volume-val" id="val-bell">20%</span>
+                </div>
+              </div>
+
+              <!-- Channel 4: Ocean Waves -->
+              <div class="console-channel" data-channel="waves">
+                <div class="ch-top">
+                  <div class="ch-icon-wrap">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6 0 1.2-.2 1.6-.6L6.2 3c.8-.8 2-.8 2.8 0l2.6 2.6c.5.5 1 .7 1.6.7h7.2"/><path d="M2 12c.6 0 1.2-.2 1.6-.6l2.6-2.6c.8-.8 2-.8 2.8 0l2.6 2.6c.5.5 1 .7 1.6.7h7.2"/><path d="M2 18c.6 0 1.2-.2 1.6-.6l2.6-2.6c.8-.8 2-.8 2.8 0l2.6 2.6c.5.5 1 .7 1.6.7h7.2"/></svg>
+                  </div>
+                  <div class="ch-info">
+                    <h4>Ocean Waves</h4>
+                    <p>Rhythmic beach-side swells</p>
+                  </div>
+                  <button class="ch-mute-btn" data-mute="waves" title="Mute channel" aria-label="Mute Ocean Waves">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </button>
+                </div>
+                <div class="ch-slider-wrap">
+                  <input type="range" class="volume-slider ch-range" id="slider-waves" min="0" max="100" value="40">
+                </div>
+                <div class="ch-bottom">
+                  <div class="ch-mini-bars" id="ch-bars-waves"><span></span><span></span><span></span><span></span><span></span></div>
+                  <span class="volume-val" id="val-waves">40%</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- Section 3: 7-Day Gratitude & Mindfulness Challenge -->
+      <section class="section daily-challenge-sec" id="challenge-panel">
+        <div class="section-container">
+          <div class="grid-2col align-center">
+            <div class="challenge-info">
+              <div class="badge"><span class="badge-text">Interactive Challenge</span></div>
+              <h2 class="heading-medium">The 7-Day Mindful <br><span class="accent-text italic-text">Consistency Challenge</span></h2>
+              <p class="body-text">Habits are forged through consistency. Take on our custom 7-day challenge inside the App Studio. Tick off each task as you complete it and watch your digital mindfulness score climb!</p>
+              
+              <div class="progress-bar-container">
+                <div class="progress-label-wrap">
+                  <span>Weekly Challenge Progress</span>
+                  <span id="challenge-progress-percent">28%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="challenge-progress-bar" style="width: 28.5%;"></div>
+                </div>
+              </div>
+
+              <button class="btn btn-secondary btn-small" id="btn-reset-challenge">Reset Weekly Progress</button>
+            </div>
+            
+            <div class="challenge-list-box glass-panel">
+              <ul class="challenge-list">
+                <li class="challenge-item completed">
+                  <label class="check-container">
+                     <input type="checkbox" checked class="challenge-checkbox" data-day="1">
+                    <span class="checkmark"></span>
+                  </label>
+                  <div class="challenge-desc">
+                    <span class="day-badge">Day 1</span>
+                    <h4>5-Min breathing session</h4>
+                  </div>
+                </li>
+
+                <li class="challenge-item completed">
+                  <label class="check-container">
+                    <input type="checkbox" checked class="challenge-checkbox" data-day="2">
+                    <span class="checkmark"></span>
+                  </label>
+                  <div class="challenge-desc">
+                    <span class="day-badge">Day 2</span>
+                    <h4>Write 3 things you are grateful for</h4>
+                  </div>
+                </li>
+
+                <li class="challenge-item">
+                  <label class="check-container">
+                    <input type="checkbox" class="challenge-checkbox" data-day="3">
+                    <span class="checkmark"></span>
+                  </label>
+                  <div class="challenge-desc">
+                    <span class="day-badge">Day 3</span>
+                    <h4>Digital detox: 1 hour before sleep</h4>
+                  </div>
+                </li>
+
+                <li class="challenge-item">
+                  <label class="check-container">
+                    <input type="checkbox" class="challenge-checkbox" data-day="4">
+                    <span class="checkmark"></span>
+                  </label>
+                  <div class="challenge-desc">
+                    <span class="day-badge">Day 4</span>
+                    <h4>Soundscapes desk focus session</h4>
+                  </div>
+                </li>
+
+                <li class="challenge-item">
+                  <label class="check-container">
+                    <input type="checkbox" class="challenge-checkbox" data-day="5">
+                    <span class="checkmark"></span>
+                  </label>
+                  <div class="challenge-desc">
+                    <span class="day-badge">Day 5</span>
+                    <h4>Unpack stress in Cognitive Journal</h4>
+                  </div>
+                </li>
+
+                <li class="challenge-item">
+                  <label class="check-container">
+                    <input type="checkbox" class="challenge-checkbox" data-day="6">
+                    <span class="checkmark"></span>
+                  </label>
+                  <div class="challenge-desc">
+                    <span class="day-badge">Day 6</span>
+                    <h4>Perform one random act of kindness</h4>
+                  </div>
+                </li>
+
+                <li class="challenge-item">
+                  <label class="check-container">
+                    <input type="checkbox" class="challenge-checkbox" data-day="7">
+                    <span class="checkmark"></span>
+                  </label>
+                  <div class="challenge-desc">
+                    <span class="day-badge">Day 7</span>
+                    <h4>Reflective walk with no headphones</h4>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: AI Mindfulness Coach / Simulated Chat -->
+      <section class="section ai-coach-sec bg-soft">
+        <div class="section-container">
+          <div class="text-center max-w-600">
+            <div class="badge"><span class="badge-text">Interactive Assistant</span></div>
+            <h2 class="heading-medium">Consult the Aura <br><span class="accent-text italic-text">Mindfulness Coach</span></h2>
+            <p class="body-text">Have a stress-related question? Interact with our simulated AI Wellness Assistant. Choose a query, and receive immediate, calming advice.</p>
+          </div>
+
+          <div class="ai-chat-interface glass-panel">
+            <div class="chat-header">
+              <div class="coach-avatar">A</div>
+              <div>
+                <h4>Aura Studio Coach</h4>
+                <p class="status-online"><span class="pulse-dot"></span> Ready to comfort</p>
+              </div>
+            </div>
+            
+            <div class="chat-messages-box" id="chat-messages-container">
+              <div class="message incoming animate-fade-in">
+                <p>Hello! I am Aura, your SereneMind digital coach. How is your mental space feeling today? You can select one of the queries below, or clear the chat history.</p>
+              </div>
+            </div>
+            
+            <div class="chat-footer">
+              <div class="suggested-prompts-row" id="chat-prompts-row">
+                <button class="chat-prompt-btn" data-query="sleep">I can't fall asleep tonight.</button>
+                <button class="chat-prompt-btn" data-query="overwhelmed">I feel overwhelmed at work.</button>
+                <button class="chat-prompt-btn" data-query="breathing">How do I breathe properly?</button>
+              </div>
+              <div class="chat-actions">
+                <button class="btn btn-secondary btn-small" id="btn-clear-chat">Clear History</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Serenity Meditation Timer -->
+      <section class="section meditation-timer-sec" id="meditation-timer-sec">
+        <div class="section-container">
+          <div class="grid-2col align-center">
+            <div class="timer-visual-wrapper">
+              <div class="meditation-gong-ring">
+                <div class="timer-dial-hand" id="timer-hand"></div>
+                <div class="timer-display">
+                  <span class="timer-minutes" id="timer-min">05</span>
+                  <span class="timer-divider">:</span>
+                  <span class="timer-seconds" id="timer-sec">00</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="timer-content">
+              <div class="badge"><span class="badge-text">Studio Meditation Clock</span></div>
+              <h2 class="heading-medium">Quiet Meditation <span class="accent-text italic-text">Timer</span></h2>
+              <p class="body-text">Establish a dedicated pocket duration for silent introspection. Choose your session length, click start, and enjoy a calming ambient finish chime when the clock strikes zero.</p>
+              
+              <div class="timer-presets">
+                <button class="btn btn-secondary btn-small timer-preset-btn active" data-mins="5">5 Min</button>
+                <button class="btn btn-secondary btn-small timer-preset-btn" data-mins="10">10 Min</button>
+                <button class="btn btn-secondary btn-small timer-preset-btn" data-mins="15">15 Min</button>
+                <button class="btn btn-secondary btn-small timer-preset-btn" data-mins="20">20 Min</button>
+              </div>
+
+              <div class="timer-action-buttons">
+                <button class="btn btn-primary" id="btn-toggle-timer">Start Timer</button>
+                <button class="btn btn-text" id="btn-reset-timer">Reset Clock</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Mindful Wellness Quiz -->
+      <section class="section wellness-quiz-sec bg-soft">
+        <div class="section-container">
+          <div class="quiz-container-inner glass-panel">
+            <div class="quiz-step active" id="quiz-step-1">
+              <div class="badge"><span class="badge-text">Wellness Quiz: Step 1 of 3</span></div>
+              <h3 class="heading-medium">What is your primary <br><span class="accent-text italic-text">wellness goal?</span></h3>
+              <p class="body-text">Help us understand where you want to focus your studio energy.</p>
+              
+              <div class="quiz-options">
+                <button class="quiz-option-card btn-ripple" data-val="sleep">
+                  <span class="opt-num">A</span>
+                  <h4>Restore deep restorative sleep</h4>
+                </button>
+                <button class="quiz-option-card btn-ripple" data-val="anxiety">
+                  <span class="opt-num">B</span>
+                  <h4>Reduce daily anxiety & panic</h4>
+                </button>
+                <button class="quiz-option-card btn-ripple" data-val="focus">
+                  <span class="opt-num">C</span>
+                  <h4>Boost sharp attention & focus</h4>
+                </button>
+              </div>
+            </div>
+
+            <div class="quiz-step" id="quiz-step-2">
+              <div class="badge"><span class="badge-text">Wellness Quiz: Step 2 of 3</span></div>
+              <h3 class="heading-medium">How much time can you <br><span class="accent-text italic-text">dedicate daily?</span></h3>
+              <p class="body-text">Even five minutes can yield profound neurological shifts over time.</p>
+              
+              <div class="quiz-options">
+                <button class="quiz-option-card btn-ripple" data-val="5">
+                  <span class="opt-num">A</span>
+                  <h4>5 to 10 minutes a day</h4>
+                </button>
+                <button class="quiz-option-card btn-ripple" data-val="15">
+                  <span class="opt-num">B</span>
+                  <h4>15 to 30 minutes a day</h4>
+                </button>
+                <button class="quiz-option-card btn-ripple" data-val="0">
+                  <span class="opt-num">C</span>
+                  <h4>Only when I feel extreme stress</h4>
+                </button>
+              </div>
+              <button class="btn btn-text quiz-back-btn" data-prev="1">Back to Step 1</button>
+            </div>
+
+            <div class="quiz-step" id="quiz-step-3">
+              <div class="badge"><span class="badge-text">Wellness Quiz: Step 3 of 3</span></div>
+              <h3 class="heading-medium">What triggers your <br><span class="accent-text italic-text">mental stress most?</span></h3>
+              <p class="body-text">Pinpoint your main triggers for accurate personalization.</p>
+              
+              <div class="quiz-options">
+                <button class="quiz-option-card btn-ripple" data-val="work">
+                  <span class="opt-num">A</span>
+                  <h4>Corporate workloads & deadlines</h4>
+                </button>
+                <button class="quiz-option-card btn-ripple" data-val="social">
+                  <span class="opt-num">B</span>
+                  <h4>Sensory overload & social fatigue</h4>
+                </button>
+                <button class="quiz-option-card btn-ripple" data-val="health">
+                  <span class="opt-num">C</span>
+                  <h4>Restless nights & low stamina</h4>
+                </button>
+              </div>
+              <button class="btn btn-text quiz-back-btn" data-prev="2">Back to Step 2</button>
+            </div>
+
+            <div class="quiz-step" id="quiz-result-step">
+              <div class="badge"><span class="badge-text">Your Personalized Studio Plan</span></div>
+              <h3 class="heading-medium">Welcome to your <br><span class="accent-text italic-text">Mindful Flow Space!</span></h3>
+              
+              <div class="result-plan-box">
+                <div class="plan-icon">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+                </div>
+                <div class="plan-details">
+                  <h4 id="quiz-plan-title">Serene Rest & Sleep Strategy</h4>
+                  <p id="quiz-plan-desc">We recommend starting your morning with a 5-min Box Breathing session, utilizing Focus Ambient Soundscapes at your desk, and logging your anxiety before bed.</p>
+                </div>
+              </div>
+              
+              <div class="quiz-action-group">
+                <button class="btn btn-primary" onclick="window.location.href='services.html'">View Studio Services</button>
+                <button class="btn btn-secondary" id="btn-restart-quiz">Retake Quiz</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GLOBAL FOOTER -->
+      <footer class="app-footer">
+        <div class="footer-container">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <a href="home1.html" class="logo-wrapper">
+                <div class="logo-icon">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 6C9.79086 6 8 7.79086 8 10C8 13.5 12 18 12 18C12 18 16 13.5 16 10C16 7.79086 14.2091 6 12 6Z" fill="currentColor" opacity="0.3"/>
+                    <path d="M12 12C13.1046 12 14 11.1046 14 10C14 8.89543 13.1046 8 12 8C10.8954 8 10 8.89543 10 10C10 11.1046 10.8954 12 12 12Z" fill="currentColor"/>
+                    <path d="M7 16.5C7.8 15.5 9.8 14.5 12 14.5C14.2 14.5 16.2 15.5 17 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="logo-text">SereneMind</span>
+              </a>
+              <p class="footer-desc">Crafting beautiful digital sanctuaries, interactive tools, and certified psychotherapeutic guides to nurture inner peace.</p>
+              <div class="footer-socials">
+                <a href="#" class="social-link" aria-label="Twitter">TW</a>
+                <a href="#" class="social-link" aria-label="Instagram">IG</a>
+                <a href="#" class="social-link" aria-label="LinkedIn">LN</a>
+              </div>
+            </div>
+            
+            <div class="footer-links-col">
+              <h4>Wellness Portals</h4>
+              <ul>
+                <li><a href="home1.html#breathe-space">Breathing Space</a></li>
+                <li><a href="home1.html#view-home1">Daily Mood Check-In</a></li>
+                <li><a href="home2.html#audio-mixer-panel">Soundscapes Mixer</a></li>
+                <li><a href="home2.html#meditation-timer-sec">Introspective Clock</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-links-col">
+              <h4>Mental Studio</h4>
+              <ul>
+                <li><a href="about.html">Our Team</a></li>
+                <li><a href="services.html">Guided Programs</a></li>
+                <li><a href="contact.html">Request Consultation</a></li>
+                <li><a href="services.html">Pricing Options</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-links-col">
+              <h4>Newsletter</h4>
+              <p class="footer-input-desc">Sign up for weekly mental health insights and app updates.</p>
+              <form class="footer-form" onsubmit="event.preventDefault(); alert('Subscribed to SereneMind newsletter!'); this.reset();">
+                <input type="email" placeholder="Your email address" required aria-label="Email for newsletter">
+                <button type="submit" class="btn btn-primary btn-small">Join</button>
+              </form>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>&copy; 2026 SereneMind App Studio. All rights reserved. Designed for optimal mindfulness.</p>
+            <div class="footer-bottom-links">
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+  </main>
+
+  <!-- Main Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>

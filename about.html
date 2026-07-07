@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SereneMind - Mental Health & Mindfulness App Studio</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Welcome to SereneMind App Studio. Discover personalized meditation, mood tracking, breathing companions, soundscapes, and digital wellness programs to calm your inner world.">
+  <meta name="keywords" content="mental health, mindfulness, meditation, breathing exercises, soundscapes, mood tracking, wellness studio">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet Map Assets -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="app-header">
+    <div class="header-container">
+      
+      <!-- Left: Logo -->
+      <a href="home1.html" class="logo-wrapper" id="app-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 6C9.79086 6 8 7.79086 8 10C8 13.5 12 18 12 18C12 18 16 13.5 16 10C16 7.79086 14.2091 6 12 6Z" fill="currentColor" opacity="0.3"/>
+            <path d="M12 12C13.1046 12 14 11.1046 14 10C14 8.89543 13.1046 8 12 8C10.8954 8 10 8.89543 10 10C10 11.1046 10.8954 12 12 12Z" fill="currentColor"/>
+            <path d="M7 16.5C7.8 15.5 9.8 14.5 12 14.5C14.2 14.5 16.2 15.5 17 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">SereneMind</span>
+      </a>
+
+      <!-- Center: Header Options -->
+      <nav class="nav-menu">
+        <ul class="nav-list">
+          
+          <!-- Home with Dropdown -->
+          <li class="nav-item has-dropdown" id="nav-home-dropdown">
+            <a href="home1.html" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" id="home-menu-link">
+              Home 
+              <span class="chevron-icon">
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+            <ul class="dropdown-menu">
+              <li>
+                <a href="home1.html" class="dropdown-item" id="link-home1">Home 1</a>
+              </li>
+              <li>
+                <a href="home2.html" class="dropdown-item" id="link-home2">Home 2</a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a href="about.html" class="nav-link active" id="link-about">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="services.html" class="nav-link" id="link-services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a href="blog.html" class="nav-link" id="link-blog">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link" id="link-contact">Contact</a>
+          </li>
+        </ul>
+        
+        <!-- Mobile Toggles Wrapper (hidden on desktop, visible inside hamburger drawer on mobile) -->
+        <div class="mobile-nav-toggles">
+          <!-- Dark/Light Mode Theme Toggle -->
+          <button class="toggle-btn theme-toggle-btn" aria-label="Toggle dark/light theme" title="Toggle Theme">
+            <span class="icon-sun">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </span>
+            <span class="icon-moon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </button>
+
+          <!-- LTR/RTL Text Direction Toggle -->
+          <button class="toggle-btn text-toggle direction-toggle-btn" aria-label="Toggle LTR/RTL text direction" title="Toggle Direction">
+            <span class="direction-text-label">LTR</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Right: Toggles -->
+      <div class="header-toggles">
+        
+        <!-- Header CTA Buttons (desktop only) -->
+        <div class="header-cta-group desktop-only-toggle">
+          <a href="login.html" class="header-login-btn" id="btn-header-login">Login</a>
+          <a href="services.html" class="btn btn-primary btn-small btn-ripple" id="btn-header-try">Try for Free</a>
+        </div>
+        
+        <!-- Desktop Dark/Light Mode Theme Toggle -->
+        <button class="toggle-btn theme-toggle-btn desktop-only-toggle" aria-label="Toggle dark/light theme" title="Toggle Theme">
+          <span class="icon-sun">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="icon-moon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Desktop LTR/RTL Text Direction Toggle -->
+        <button class="toggle-btn text-toggle direction-toggle-btn desktop-only-toggle" aria-label="Toggle LTR/RTL text direction" title="Toggle Direction">
+          <span class="direction-text-label">LTR</span>
+        </button>
+        
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-toggle" class="mobile-toggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main class="main-wrapper">
+
+    <!-- ==================== ABOUT VIEW ==================== -->
+    <div id="view-about" class="view-container active">
+      
+      <!-- Section 1: Our Philosophy (Hero) -->
+      <section class="section about-hero">
+        <div class="section-container">
+          <div class="grid-2col align-center">
+            <div class="hero-content">
+              <div class="badge"><span class="badge-text">Our Philosophy</span></div>
+              <h1 class="heading-large">We build digital sanctuaries <br><span class="accent-text italic-text">for complex minds.</span></h1>
+              <p class="body-text">SereneMind App Studio was founded by a union of clinical psychologists, audio engineers, and developer artisans. We believe that mental health software should be beautifully tactile, highly interactive, and free of doomscrolling loops.</p>
+              <button class="btn btn-primary" onclick="window.location.href='services.html'">See Programs</button>
+            </div>
+            <div class="hero-visual">
+              <div class="image-glass-frame">
+                <img src="mm4.jpg" alt="Serenity Nature Studio Mascot" class="visual-img">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Mindful Timeline -->
+      <section class="section about-timeline-sec bg-soft">
+        <div class="section-container">
+          <div class="text-center max-w-600">
+            <div class="badge"><span class="badge-text">Our Journey</span></div>
+            <h2 class="heading-medium">How SereneMind <br><span class="accent-text italic-text">came to breath</span></h2>
+            <p class="body-text">From a local counseling clinic in Copenhagen to an international digital mental health publisher.</p>
+          </div>
+
+          <div class="timeline-wrapper">
+            <div class="timeline-line"></div>
+            
+            <div class="timeline-items">
+              <!-- Item 1 -->
+              <div class="timeline-item card-hover">
+                <div class="timeline-badge">2023</div>
+                <div class="timeline-content glass-panel">
+                  <h4>The Clinical Synthesis</h4>
+                  <p>Our founder, Dr. Linnea Myers, creates custom web box-breathing timers for high-stress corporate patients to use between sessions.</p>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="timeline-item card-hover">
+                <div class="timeline-badge">2024</div>
+                <div class="timeline-content glass-panel">
+                  <h4>The Sound Studio Merges</h4>
+                  <p>We partner with acoustic neuroscientists to mix white-noise tracks. The Soundscapes Audio Mixer launches in beta with over 100K streams.</p>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="timeline-item card-hover">
+                <div class="timeline-badge">2025</div>
+                <div class="timeline-content glass-panel">
+                  <h4>CBT Journals & Encryption</h4>
+                  <p>Integrating zero-knowledge encryption protocols so that user mood tracking, journals, and private thoughts stay 100% private.</p>
+                </div>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="timeline-item card-hover">
+                <div class="timeline-badge">2026</div>
+                <div class="timeline-content glass-panel">
+                  <h4>Global Serene Portal</h4>
+                  <p>Consolidating all micro-apps into a unified landing space. Over 2.5 million sessions logged with rapid stress-relief results.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Meet Our Experts (Using Emojis/Images as Avatars) -->
+      <section class="section about-team-sec">
+        <div class="section-container">
+          <div class="text-center max-w-600">
+            <div class="badge"><span class="badge-text">Mental Health Studio Leaders</span></div>
+            <h2 class="heading-medium">Mindful developers <br>& <span class="accent-text italic-text">psychologists</span></h2>
+            <p class="body-text">Meet the passionate minds working behind the screen to ensure your quiet digital space remains secure, functional, and deeply serene.</p>
+          </div>
+
+          <div class="team-grid">
+            <!-- Team Member 1 -->
+            <div class="team-card glass-panel card-hover">
+              <div class="team-avatar-wrap">
+                <img src="a1.webp" alt="Dr. Linnea Myers" class="team-avatar">
+              </div>
+              <h3>Dr. Linnea Myers</h3>
+              <span class="team-role">Co-Founder & Clinical Director</span>
+              <p>Specializes in CBT therapies and anxiety-related somatic feedback models.</p>
+            </div>
+
+            <!-- Team Member 2 -->
+            <div class="team-card glass-panel card-hover">
+              <div class="team-avatar-wrap">
+                <img src="f1.avif" alt="Sven Lindqvist" class="team-avatar">
+              </div>
+              <h3>Sven Lindqvist</h3>
+              <span class="team-role">Head of Acoustic Engineering</span>
+              <p>Pioneers immersive spatial audio formats to lower beta-frequency neural states.</p>
+            </div>
+
+            <!-- Team Member 3 -->
+            <div class="team-card glass-panel card-hover">
+              <div class="team-avatar-wrap">
+                <img src="male1.avif" alt="Aria Vance" class="team-avatar">
+              </div>
+              <h3>Aria Vance</h3>
+              <span class="team-role">Lead Wellness Designer</span>
+              <p>Ensures color theory, interactions, and animations evoke organic, quiet sensations.</p>
+            </div>
+
+            <!-- Team Member 4 -->
+            <div class="team-card glass-panel card-hover">
+              <div class="team-avatar-wrap">
+                <img src="male2.avif" alt="Koji Tanaka" class="team-avatar">
+              </div>
+              <h3>Koji Tanaka</h3>
+              <span class="team-role">Secure Systems Engineer</span>
+              <p>Monitors zero-knowledge secure journal protocols and clean client integrations.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Studio Values & Impact -->
+      <section class="section about-values bg-soft">
+        <div class="section-container">
+          <div class="values-card glass-panel">
+            <div class="grid-3col text-center">
+              <div class="value-item">
+                <span class="value-icon">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <h4>Zero-Data Harvesting</h4>
+                <p>We do not run ads or sell your mental wellness profiles. Your mood trackers remain stored locally or end-to-end encrypted.</p>
+              </div>
+              <div class="value-item">
+                <span class="value-icon">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <h4>Accessibility First</h4>
+                <p>All core breathing exercises, meditation timers, and basic trackers will remain free forever, for anyone, anywhere.</p>
+              </div>
+              <div class="value-item">
+                <span class="value-icon">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </span>
+                <h4>Science-Backed Design</h4>
+                <p>We refuse gamification loops. We do not use dark patterns or daily streaks that generate obsessive stress.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Studio Lab Workspace -->
+      <section class="section about-workspace-sec bg-soft">
+        <div class="section-container">
+          <div class="grid-2col align-center">
+            <div class="image-glass-frame">
+              <img src="m13.jpeg" alt="SereneMind Copenhagen Lab Workspace" class="visual-img">
+            </div>
+            <div class="workspace-content">
+              <div class="badge"><span class="badge-text">Studio Workspace</span></div>
+              <h2 class="heading-medium">Designed for <span class="accent-text italic-text">tactile focus</span></h2>
+              <p class="body-text">Our physical lab in Copenhagen is custom-fitted with organic timber walls, full-spectrum daylight projection systems, and soft wool absorption baffles. We build and test all audio synthesis patterns locally to ensure they harmonize with real-world acoustics.</p>
+              <div class="workspace-features">
+                <div class="ws-feat-item" style="margin-bottom: 1.5rem;">
+                  <strong>Acoustic Baffling</strong>
+                  <p>Zero echo or flutter noise for studio quality recording.</p>
+                </div>
+                <div class="ws-feat-item">
+                  <strong>Biophilic Lighting</strong>
+                  <p>Warm lights synchronized with circadian rhythms.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Clinical Research & Press -->
+      <section class="section about-research-sec">
+        <div class="section-container">
+          <div class="text-center max-w-600">
+            <div class="badge"><span class="badge-text">Clinical Science</span></div>
+            <h2 class="heading-medium">Research-backed <br><span class="accent-text italic-text">methodologies</span></h2>
+            <p class="body-text">We do not believe in wellness trends. Our micro-apps are designed in collaboration with cognitive scientists to guarantee real psychological impact.</p>
+          </div>
+          
+          <div class="grid-3col text-center" style="margin-top: 3.5rem;">
+            <div class="research-card glass-panel card-hover">
+              <div class="research-icon-wrap">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <h4>Vagal Stimulation</h4>
+              <p>Studies show 4-4-4-4 cycle durations trigger the vagus nerve, rapidly lowering elevated blood pressure.</p>
+              <a href="#" class="btn-text" style="margin-top: auto; display: inline-block;">Read Study &rarr;</a>
+            </div>
+
+            <div class="research-card glass-panel card-hover">
+              <div class="research-icon-wrap">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <h4>Binaural Entrainment</h4>
+              <p>Oscillating detuned waves synchronize left/right hemispheres, assisting in transition to theta brain waves.</p>
+              <a href="#" class="btn-text" style="margin-top: auto; display: inline-block;">Read Study &rarr;</a>
+            </div>
+
+            <div class="research-card glass-panel card-hover">
+              <div class="research-icon-wrap">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <h4>Heart Rate Variability</h4>
+              <p>Mood tracking logs paired with respiratory feedback yield a 28% increase in overall HRV metrics over 7 days.</p>
+              <a href="#" class="btn-text" style="margin-top: auto; display: inline-block;">Read Study &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GLOBAL FOOTER -->
+      <footer class="app-footer">
+        <div class="footer-container">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <a href="home1.html" class="logo-wrapper">
+                <div class="logo-icon">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 6C9.79086 6 8 7.79086 8 10C8 13.5 12 18 12 18C12 18 16 13.5 16 10C16 7.79086 14.2091 6 12 6Z" fill="currentColor" opacity="0.3"/>
+                    <path d="M12 12C13.1046 12 14 11.1046 14 10C14 8.89543 13.1046 8 12 8C10.8954 8 10 8.89543 10 10C10 11.1046 10.8954 12 12 12Z" fill="currentColor"/>
+                    <path d="M7 16.5C7.8 15.5 9.8 14.5 12 14.5C14.2 14.5 16.2 15.5 17 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="logo-text">SereneMind</span>
+              </a>
+              <p class="footer-desc">Crafting beautiful digital sanctuaries, interactive tools, and certified psychotherapeutic guides to nurture inner peace.</p>
+              <div class="footer-socials">
+                <a href="#" class="social-link" aria-label="Twitter">TW</a>
+                <a href="#" class="social-link" aria-label="Instagram">IG</a>
+                <a href="#" class="social-link" aria-label="LinkedIn">LN</a>
+              </div>
+            </div>
+            
+            <div class="footer-links-col">
+              <h4>Wellness Portals</h4>
+              <ul>
+                <li><a href="home1.html#breathe-space">Breathing Space</a></li>
+                <li><a href="home1.html#view-home1">Daily Mood Check-In</a></li>
+                <li><a href="home2.html#audio-mixer-panel">Soundscapes Mixer</a></li>
+                <li><a href="home2.html#meditation-timer-sec">Introspective Clock</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-links-col">
+              <h4>Mental Studio</h4>
+              <ul>
+                <li><a href="about.html">Our Team</a></li>
+                <li><a href="services.html">Guided Programs</a></li>
+                <li><a href="contact.html">Request Consultation</a></li>
+                <li><a href="services.html">Pricing Options</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-links-col">
+              <h4>Newsletter</h4>
+              <p class="footer-input-desc">Sign up for weekly mental health insights and app updates.</p>
+              <form class="footer-form" onsubmit="event.preventDefault(); alert('Subscribed to SereneMind newsletter!'); this.reset();">
+                <input type="email" placeholder="Your email address" required aria-label="Email for newsletter">
+                <button type="submit" class="btn btn-primary btn-small">Join</button>
+              </form>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>&copy; 2026 SereneMind App Studio. All rights reserved. Designed for optimal mindfulness.</p>
+            <div class="footer-bottom-links">
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+  </main>
+
+  <!-- Main Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SereneMind - Login</title>
+  
+  <!-- Favicon -->
+  <link class="favicon" rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="auth-controls">
+    <button class="toggle-btn theme-toggle-btn" aria-label="Toggle dark/light theme" title="Toggle Theme">
+      <span class="icon-sun">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </span>
+      <span class="icon-moon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </span>
+    </button>
+    <button class="toggle-btn text-toggle direction-toggle-btn" aria-label="Toggle LTR/RTL text direction" title="Toggle Direction">
+      <span class="direction-text-label">LTR</span>
+    </button>
+  </div>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main class="main-wrapper">
+
+    <div class="view-container active">
+      <section class="section hero-home1" style="min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 4rem 1rem;">
+        <div class="glass-panel" style="max-width: 450px; width: 100%; padding: 3rem 2.5rem; border-radius: var(--border-radius-md); box-shadow: var(--card-shadow); border: 1px solid var(--border-color);">
+          <div class="auth-brand" style="margin-bottom: 1.75rem; text-align: center;">
+            <a href="home1.html" class="logo-wrapper auth-logo" style="justify-content: center; display: inline-flex; align-items: center; gap: 0.75rem;">
+              <div class="logo-icon" style="width: 2.5rem; height: 2.5rem; display: inline-flex; align-items: center; justify-content: center;">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                  <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 6C9.79086 6 8 7.79086 8 10C8 13.5 12 18 12 18C12 18 16 13.5 16 10C16 7.79086 14.2091 6 12 6Z" fill="currentColor" opacity="0.3"/>
+                  <path d="M12 12C13.1046 12 14 11.1046 14 10C14 8.89543 13.1046 8 12 8C10.8954 8 10 8.89543 10 10C10 11.1046 10.8954 12 12 12Z" fill="currentColor"/>
+                  <path d="M7 16.5C7.8 15.5 9.8 14.5 12 14.5C14.2 14.5 16.2 15.5 17 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="logo-text" style="font-size: 1.25rem; font-weight: 700;">SereneMind</span>
+            </a>
+          </div>
+          <div class="text-center" style="margin-bottom: 2rem;">
+            <h2 class="heading-medium" style="font-size: 2rem; margin-bottom: 0.5rem;">Welcome <span class="accent-text italic-text">Back</span></h2>
+            <p class="body-text" style="font-size: 0.95rem;">Enter your details to access your mental wellness studio.</p>
+          </div>
+          <form onsubmit="event.preventDefault(); alert('Login simulated successfully!'); window.location.href='home1.html';">
+            <div class="form-group" style="margin-bottom: 1.25rem;">
+              <label for="login-email" style="display: block; margin-bottom: 0.5rem; font-weight: 500; text-align: left;">Email Address</label>
+              <input type="email" id="login-email" required placeholder="name@domain.com" style="width: 100%; padding: 0.75rem 1rem; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); outline: none;">
+            </div>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label for="login-password" style="display: block; margin-bottom: 0.5rem; font-weight: 500; text-align: left;">Password</label>
+              <input type="password" id="login-password" required placeholder="••••••••" style="width: 100%; padding: 0.75rem 1rem; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); outline: none;">
+            </div>
+            <button type="submit" class="btn btn-primary w-100 btn-ripple" style="padding: 0.85rem; font-weight: 600; margin-bottom: 1.5rem; border: none; cursor: pointer; border-radius: var(--border-radius-sm);">Sign In</button>
+          </form>
+          <div class="text-center">
+            <p class="body-text" style="font-size: 0.9rem;">Don't have an account? <a href="register.html" class="accent-text" style="font-weight: 600; text-decoration: underline;">Create account</a></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    </div>
+  </main>
+
+  <!-- Main Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
